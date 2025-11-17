@@ -88,7 +88,10 @@ isso seria uma funcionalidade?
 # 7. Restrições
 
 ## 7.1 Restrições de Design
+Deve ser intuitivo e de fácil uso para os profissionais da área, tendo uma interface amigável.
 
 ## 7.2 Restrições de Segurança
+Os dados armazenados pelo sistema devem se manter confidenciais, para manter sempre o direito sigilo profissional do paciente.
 
 ## 7.3 Restrições de Metodologia(Processos e Ferramentas)
+A metodologia de desenvolvimento da plataforma será baseada em práticas ágeis, DevOps, entrega contínua e comunidades de software livre, tendo seu código fonte disponibilizado gratuitamente para uso por toda a comunidade. 
