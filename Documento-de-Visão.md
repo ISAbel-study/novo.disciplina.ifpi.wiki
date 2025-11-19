@@ -5,7 +5,7 @@ O projeto abordado tem por objetivo desenvolver uma solução para o controle ac
 ## 2.1 Instrução do Problema
 |      |        |
 |------|--------|
-|**O Problema é** | Dificuldade de gerenciamento e acompanhamento das medida disciplinares, presentes nas 4 etapas. A primeira se inicia no registro no SUAP, na segunda acontece a advertência no aluno, já na terceira etapa ocorre o registro no ETEP e  a quarta finaliza o processo na comunicação com os responsáveis.|
+|**O Problema é** | Dificuldade de gerenciamento e acompanhamento das sanções disciplinares, presentes nas 4 etapas. A primeira se inicia no registro no SUAP, na segunda acontece a advertência no aluno, já na terceira etapa ocorre o registro no ETEP e  a quarta finaliza o processo na comunicação com os responsáveis.|
 |**O que afeta**  | Afeta o dia a dia do trabalho do professor, pois ele repassa o registro em uma planilha, esta que será entregue a coordenação, afeta a coordenação de curso, que precisa registrar as advertência e contatar os responsáveis, afeta o controle acadêmico que emite a documentação e afeta os responsáveis que pelo descaso do aluno ficam sem assinar a advertência escrita.|
 |**O impacto do problema é** | Demora para realização de uma simples advertência, interrupções e atrasos desnecessários no trabalho dos professores, da coordenação pedagógica e de curso. Descaso do aluno com a advertência escrita, pois o responsável precisa assinar.  |
 |**Uma solução seria** | Sistema web integrado com o SUAP para gerenciar de medidas disciplinares, que organize e automatize o fluxo completo de registro e acompanhamento de infrações disciplinares, desde o registro inicial até a comunicação efetiva com os responsáveis. Ele deve garantir que o processo seja acompanhado de forma clara, transparente e dentro das regras. |
@@ -28,7 +28,6 @@ O projeto abordado tem por objetivo desenvolver uma solução para o controle ac
 |Requerente ou Cliente |O professor e Coordenador de curso |Definir os requisitos e os problemas que devem ser solucionados pelo software.|
 |Time de Gerenciamento | Grupo de alunos de APS do IFPI-Campus Angical | Gerenciamento de projeto e dos membros do time de desenvolvimento, assim como contato com o cliente para definição de requisitos.|
 |Analistas de Requisitos/Desenvolvedores | Equipe de TI do IFPI | A equipe que vai desenvolver e implementar o software.|
-|Supervisor/Orientador | Mike Araújo | Supervisionamento do projeto e avaliação das entregas. |
 
 ## 3.2 Resumo dos Usuários
 
@@ -41,18 +40,8 @@ O projeto abordado tem por objetivo desenvolver uma solução para o controle ac
 
 # 4. Visão Geral do Produto
 ## 4.1 Perspectiva do Produto
-O Sistema de Gestão Disciplinar será uma aplicação web centralizada, desenvolvida para atuar como um subsistema de gestão de ocorrências e medidas disciplinares no ambiente institucional.
-Este novo produto é uma substituição e aprimoramento do processo manual atual, que depende de planilhas e comunicação não estruturada.
-
-Interfaces com outros Sistemas (Integração):
-
-SUAP (Sistema Unificado de Administração Pública): Integração via API para consultar dados cadastrais de alunos (matrícula ativa, informações básicas) e para registrar medidas disciplinares no histórico oficial do estudante.
-
-ETEP (Sistema de Gestão Documental): Para o registro automático de documentos gerados (Advertências Escritas, Atas de Reunião) e para a sincronização de dados disciplinares e relatórios institucionais.
-
-Sistema de Calendário Institucional: Para o agendamento automatizado de reuniões presenciais com responsáveis.
-
-Serviços de Comunicação: Integração via API ou provedores de serviços para envio de E-mail, SMS e WhatsApp (para notificações e convocação de responsáveis).
+O Sistema de Gestão Disciplinar será uma aplicação web centralizada, desenvolvida para atuar como um subsistema de gestão de ocorrências e infrações disciplinares no ambiente institucional.
+Esta inovação é uma substituição e aprimoramento do processo demorado atual, que depende de planilhas e comunicação não estruturada.
 
 ## 4.2 Resumo dos Recursos
 
@@ -60,7 +49,7 @@ Módulo de Registro de Ocorrência: permite que o professor registre uma ocorrê
 
 Módulo de Gestão de Advertências: painel centralizado para Coordenadores analisarem, classificarem (oral/escrita/suspensão) e gerarem automaticamente documentos padronizados.
 
-Módulo de Comunicação com Responsáveis: gerencia o processo de notificação e ciência (assinatura digital ou presencial) da medida disciplinar. Inclui um Portal do Responsável.
+Módulo de Comunicação com Responsáveis: gerencia o processo de notificação e ciência (assinatura digital ou presencial) da infração disciplinar. Inclui um Portal do Responsável.
 
 Integração com Sistemas Institucionais: API para sincronização com SUAP (dados de aluno e histórico) e ETEP (registro documental).
 
@@ -78,7 +67,7 @@ Integração com Sistemas Institucionais: API para sincronização com SUAP (dad
 isso seria uma funcionalidade?
 |Agendar reuniões com os responsáveis | Agendamento, convocação formal, confirmação de presença e geração de ata automática para reuniões presenciais (casos graves).|
 |Sincronizar os Dados Cadastrais (SUAP) | Consulta e validação de dados de aluno e matrícula no SUAP via API.|
-|Registrar Medidas no Histórico (SUAP) | Envio automático do registro da medida disciplinar para o histórico oficial do aluno no SUAP.|
+|Registrar Medidas no Histórico (SUAP) | Envio automático do registro da infração disciplinar para o histórico oficial do aluno no SUAP.|
 
 # 6. Casos de Uso
 ## 6.1 Diagrama de Casos de Uso
@@ -88,10 +77,12 @@ isso seria uma funcionalidade?
 # 7. Restrições
 
 ## 7.1 Restrições de Design
-Deve ser intuitivo e de fácil uso para os profissionais da área, tendo uma interface amigável.
+O sistema deve ser compatível com navegadores modernos e dispositivos móveis. A arquitetura deve permitir integração obrigatória com o SUAP (via API) e com o ETEP. E a interface deve ser intuitiva para usuários com diferentes níveis de conhecimento técnico. 
 
 ## 7.2 Restrições de Segurança
-Os dados armazenados pelo sistema devem se manter confidenciais, para manter sempre o direito sigilo profissional do paciente.
+O sistema deve ter autenticação e controle de acesso de acordo com que vai usar(Professor, Coordenador, Controle Acadêmico, Responsável). Dados sensíveis de alunos e responsáveis devem ser protegidos, além de registro para todas as ações críticas (criação, classificação e assinatura de advertências).
+A assinatura digital de responsáveis deve ser protegida, e o acesso ao histórico disciplinar deve ser restrito e rastreável. 
 
 ## 7.3 Restrições de Metodologia(Processos e Ferramentas)
-A metodologia de desenvolvimento da plataforma será baseada em práticas ágeis, DevOps, entrega contínua e comunidades de software livre, tendo seu código fonte disponibilizado gratuitamente para uso por toda a comunidade. 
+O desenvolvimento deve seguir metodologia ágil (Scrum), envolvendo validações frequentes com os stakeholders. O código-fonte deve ter documentação técnica completa. A equipe é composta por alunos de APS do IFPI-Campus Angical.
+As ferramentas devem incluir sistema de gestão de projetos, ambiente para testes antes da produção, e uso de APIs para integração com SUAP e ETEP. E a documentação deve seguir padrões acadêmicos estabelecidos para projetos de APS, incluindo diagramas UML e especificações de caso de uso.
