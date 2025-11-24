@@ -81,25 +81,25 @@ Módulo de Integração com Sistemas Institucionais: API para sincronização co
 
 Ator Principal: Coordenador ou Direção de Ensino
 
-Pré-condição: Professor está autenticado no ETEP
+Pré-condição: Coordenador ou Direção de Ensino está autenticado no ETEP
 
 Fluxo Normal:
 
-1-Coordenador/Direção de Ensino acessa o módulo no ETEP
+1.1-Coordenador/Direção de Ensino acessa o módulo no ETEP
 
-2-Coordenador/Direção de Ensino clica em "Registrar Nova Ocorrência"
+1.2-Coordenador/Direção de Ensino clica em "Registrar Nova Ocorrência"
 
-3-Sistema exibe formulário de registro
+1.3-Sistema exibe formulário de registro
 
-4-Professor seleciona tipo de infração da lista baseada na Organização Didática
+1.4-Professor seleciona tipo de infração da lista baseada na Organização Didática
 
-5-Coordenador seleciona uma ocorrência
+1.5-Coordenador seleciona uma ocorrência
 
-6-Sistema exibe detalhes completos da ocorrência
+1.6-Sistema exibe detalhes completos da ocorrência
 
-7-Sistema consulta o histórico automaticamente
+1.7-Sistema consulta o histórico automaticamente
 
-8-Sistema exibe alerta se aluno já possui infrações prévias
+1.8-Sistema exibe alerta se aluno já possui infrações prévias
 
 Se aluno tem 3 ou mais advertências orais: bloqueia opção "Advertência Oral"
 
@@ -117,19 +117,19 @@ Pré-condição: Penalidade foi classificada
 
 Fluxo Normal:
 
-1-Sistema recupera dados da ocorrência e penalidade aplicada
+2.1-Sistema recupera dados da ocorrência e penalidade aplicada
 
-2-Sistema recupera template institucional do IFPI
+2.2-Sistema recupera template institucional do IFPI
 
-3-Sistema preenche automaticamente:
+2.3-Sistema preenche automaticamente:
 
-4-Sistema gera código único de verificação (UUID)
+2.4-Sistema gera código único de verificação (UUID)
 
-5-Sistema gera QR Code contendo link para validação do documento
+2.5-Sistema gera QR Code contendo link para validação do documento
 
-6-Sistema gera PDF e armazena no banco de dados
+2.6-Sistema gera PDF e armazena no banco de dados
 
-7-Sistema vincula PDF ao registro da infração
+2.7-Sistema vincula PDF ao registro da infração
 
 Extensões:
 
@@ -211,42 +211,55 @@ Extensões:
 
 1. Notificação incluirá botões para confirmar presença ou justificar ausência
 
-UC08 - Confirmar Presença em Reunião
+6 - Confirmar Presença em Reunião
+
 Ator Principal: Responsável Legal
-Objetivo: Confirmar presença ou justificar ausência na reunião presencial
-Pré-condição: Reunião foi agendada (UC07) e responsável foi notificado
+
+Pré-condição: Reunião foi agendada e responsável foi notificado
+
 Fluxo Normal:
 
-Responsável acessa link recebido por email/SMS (mesmo do UC06)
-Sistema autentica responsável (CPF + data de nascimento)
-Sistema exibe dados da reunião: datas/horários propostos, local, objetivo
-Sistema exibe três opções:
+1-Responsável acessa link recebido por email/WhatsApp 
+
+2-Sistema autentica responsável (CPF + data de nascimento)
+
+3-Sistema exibe dados da reunião: datas/horários propostos, local, objetivo
+
+4-Sistema exibe três opções:
 
 Confirmar presença na data 1
+
 Confirmar presença na data 2
+
 Não posso comparecer (justificar)
 
+5-Responsável seleciona uma opção
 
-Responsável seleciona uma opção
 Se confirmar presença:
 
-Responsável clica em uma das datas
-Sistema registra confirmação
-Sistema notifica coordenador
+6-Responsável clica em uma das datas
+
+7-Sistema registra confirmação
+
+8-Sistema notifica coordenador
 
 Se justificar ausência:
 
-Sistema exibe campo de texto obrigatório
-Responsável descreve justificativa (mínimo 30 caracteres)
-Responsável pode anexar documento comprobatório (PDF/imagem)
-Sistema registra justificativa
-Sistema notifica coordenador com texto da justificativ
+9-Sistema exibe campo de texto obrigatório
+
+10-Responsável descreve justificativa (mínimo 30 caracteres)
+
+11-Responsável pode anexar documento comprobatório (PDF/imagem)
+
+12-Sistema registra justificativa
+
+13-Sistema notifica coordenador com texto da justificativa
 
 Extensões:
 
-5a. Responsável pode alterar confirmação até 24h antes da reunião
-7a. Se justificativa insuficiente, sistema exige complementação
-7b. Se anexo for maior que 5MB, sistema solicita arquivo menor
+1. Responsável pode alterar confirmação até 24h antes da reunião
+2. Se justificativa insuficiente, sistema exige complementação
+3. Se anexo for maior que 5MB, sistema solicita arquivo menor
 
 # 7. Restrições
 
