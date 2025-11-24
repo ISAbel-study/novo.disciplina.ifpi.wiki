@@ -8,7 +8,7 @@ O projeto abordado tem por objetivo desenvolver uma solução para o controle ac
 |**O Problema é** | Dificuldade de gerenciamento e acompanhamento das sanções disciplinares, presentes nas 4 etapas. A primeira se inicia no registro no SUAP, na segunda acontece a advertência no aluno, já na terceira etapa ocorre o registro no ETEP e  a quarta finaliza o processo na comunicação com os responsáveis.|
 |**O que afeta**  | Afeta o dia a dia do trabalho do professor, pois ele repassa o registro em uma planilha, esta que será entregue a coordenação, afeta a coordenação de curso, que precisa registrar as advertência e contatar os responsáveis, afeta o controle acadêmico que emite a documentação e afeta os responsáveis que pelo descaso do aluno ficam sem assinar a advertência escrita.|
 |**O impacto do problema é** | Demora para realização de uma simples advertência, interrupções e atrasos desnecessários no trabalho dos professores, da coordenação pedagógica e de curso. Descaso do aluno com a advertência escrita, pois o responsável precisa assinar.  |
-|**Uma solução seria** | Sistema web integrado com o SUAP para gerenciar de medidas disciplinares, que organize e automatize o fluxo completo de registro e acompanhamento de infrações disciplinares, desde o registro inicial até a comunicação efetiva com os responsáveis. Ele deve garantir que o processo seja acompanhado de forma clara, transparente e dentro das regras. |
+|**Uma solução seria** | Sistema web com uma extensão do ETEP para gerenciar de medidas disciplinares, que organize e automatize o fluxo completo de registro e acompanhamento de infrações disciplinares, desde o registro inicial até a comunicação efetiva com os responsáveis. Ele deve garantir que o processo seja acompanhado de forma clara, transparente e dentro das regras. |
 
 ## 2.2 Problemas a serem resolvidos
 
@@ -41,32 +41,34 @@ O projeto abordado tem por objetivo desenvolver uma solução para o controle ac
 # 4. Visão Geral do Produto
 ## 4.1 Perspectiva do Produto
 O Sistema de Gestão Disciplinar será uma aplicação web centralizada, desenvolvida para atuar como um subsistema de gestão de ocorrências e infrações disciplinares no ambiente institucional.
-Esta inovação é uma substituição e aprimoramento do processo demorado atual, que depende de planilhas e comunicação não estruturada.
+Esta inovação é uma substituição e aprimoramento do processo demorado atual, que não tem um acompanhamento das infrações e uma comunicação não estruturada.
 
 ## 4.2 Resumo dos Recursos
 
-Módulo de Registro de Ocorrência: permite que o professor registre uma ocorrência de forma estruturada (aluno, tipo, data, descrição) no sistema.
-
 Módulo de Gestão de Advertências: painel centralizado para Coordenadores analisarem, classificarem (oral/escrita/suspensão) e gerarem automaticamente documentos padronizados.
 
-Módulo de Comunicação com Responsáveis: gerencia o processo de notificação e ciência (assinatura digital ou presencial) da infração disciplinar. Inclui um Portal do Responsável.
+Módulo de Histórico de Infrações: consultar o histórico de infrações dos alunos de forma organizada.
 
-Integração com Sistemas Institucionais: API para sincronização com SUAP (dados de aluno e histórico) e ETEP (registro documental).
+Módulo de Classificação e Escalonamento Automático: classificar penalidade com escalonamento.
+
+Módulo de Comunicação Digital com Responsáveis: gerencia o processo de notificação e ciência (assinatura digital ou presencial) da infração disciplinar. 
+
+Módulo de Agendamento de Reuniões(Para casos graves): 
+
+Módulo de Integração com Sistemas Institucionais: API para sincronização com SUAP (dados de aluno e histórico) e ETEP (registro documental).
 
 # 5. Recursos do Produto(Funcionalidades)
 
 |Requisitos | Descrição|
 |-----------|----------|
-|Registrar Ocorrência Padrão | Registro com dados do aluno, data/hora, tipo de infração e descrição detalhada.|
-|Notificar o Coordenador | Envio de e-mail/SMS automático ao coordenador sobre novas ocorrências registradas.|		
-|Visualizar o Histórico Disciplinar | Permite ao coordenador visualizar o histórico completo do aluno antes de classificar a medida.|
-|Classificar a Infração Disciplinar | Opções para classificar a medida (Advertência Oral/Escrita, Suspensão, Cancelamento)|	
-|Gerar Documentos Formais | Geração automaticamente de advertências escritas ou superiores em PDF, seguindo o padrão institucional (com QR Code).|
-|Notificar o Responsável | Envio de link da advertência ao responsável (SMS/WhatsApp/e-mail) para a assinatura digital (senha).|	
-**|Portal do Responsável (App/Web) | Acesso dedicado para visualização de ocorrências, histórico e canal de comunicação.|**
-isso seria uma funcionalidade?
-|Agendar reuniões com os responsáveis | Agendamento, convocação formal, confirmação de presença e geração de ata automática para reuniões presenciais (casos graves).|
-|Sincronizar os Dados Cadastrais (SUAP) | Consulta e validação de dados de aluno e matrícula no SUAP via API.|
+| Listar alunos por tipo de infração | Gerar lista de todos os alunos que receberam determinado tipo de penalidade (advertência oral, escrita, suspensão ou cancelamento). |		
+|Validar limites de infrações e escalonar automaticamente |Ao registrar nova ocorrência, o sistema deve consultar o histórico do aluno e verificar se já atingiu o limite de advertências daquele tipo. Se atingido, o sistema deve automaticamente bloquear a opção de aplicar nova advertência do mesmo tipo e disponibilizar apenas as penalidades superiores. |	
+|Gerar documento de advertência com assinatura digital| Geração automaticamente de advertências escritas ou superiores em PDF, seguindo o padrão institucional (com QR Code).|
+|Enviar notificação ao responsável com link de assinatura | Enviar automaticamente notificação ao responsável cadastrado via email e/ou SMS contendo link para visualizar o documento da advertência e registrar ciência digitalmente. |
+|Rastrear status de entrega e visualização | Exibir ao coordenador o status da comunicação com responsável: Enviado (data/hora), Visualizado pelo responsável (data/hora), Assinado (data/hora) ou Não visualizado (com contador de dias). |
+|Enviar convocação de reunião junto com notificação de infração grave | Quando a penalidade for suspensão ou cancelamento, o link enviado ao responsável deve incluir também a convocação para reunião presencial com opções de confirmação de presença|
+|Notificar coordenador sobre confirmações/ausências | Enviar notificação automática ao coordenador quando responsável confirmar presença ou justificar ausência na reunião. |
+|Integrar com SUAP para buscar dados de aluno | Consulta e validação de dados de aluno e matrícula no SUAP. |
 |Registrar Medidas no Histórico (SUAP) | Envio automático do registro da infração disciplinar para o histórico oficial do aluno no SUAP.|
 
 # 6. Casos de Uso
