@@ -8,7 +8,7 @@ O projeto abordado tem por objetivo desenvolver uma solução para o controle ac
 |**O Problema é** | Dificuldade de gerenciamento e acompanhamento das sanções disciplinares, presentes nas 4 etapas. A primeira se inicia no registro no SUAP, na segunda acontece a advertência no aluno, já na terceira etapa ocorre o registro no ETEP e  a quarta finaliza o processo na comunicação com os responsáveis.|
 |**O que afeta**  | Afeta o dia a dia do trabalho do professor, pois ele repassa o registro em uma planilha, esta que será entregue a coordenação, afeta a coordenação de curso, que precisa registrar as advertência e contatar os responsáveis, afeta o controle acadêmico que emite a documentação e afeta os responsáveis que pelo descaso do aluno ficam sem assinar a advertência escrita.|
 |**O impacto do problema é** | Demora para realização de uma simples advertência, interrupções e atrasos desnecessários no trabalho dos professores, da coordenação pedagógica e de curso. Descaso do aluno com a advertência escrita, pois o responsável precisa assinar.  |
-|**Uma solução seria** | Sistema web com uma extensão do ETEP para gerenciar de medidas disciplinares, que organize e automatize o fluxo completo de registro e acompanhamento de infrações disciplinares, desde o registro inicial até a comunicação efetiva com os responsáveis. Ele deve garantir que o processo seja acompanhado de forma clara, transparente e dentro das regras. |
+|**Uma solução seria** | Sistema web como uma 'extensão' do ETEP para gerenciar de medidas disciplinares, que organize e automatize o fluxo completo de registro e acompanhamento de infrações disciplinares, desde o registro inicial até a comunicação efetiva com os responsáveis. Ele deve garantir que o processo seja acompanhado de forma clara, transparente e dentro das regras. |
 
 ## 2.2 Problemas a serem resolvidos
 
@@ -41,19 +41,19 @@ O projeto abordado tem por objetivo desenvolver uma solução para o controle ac
 # 4. Visão Geral do Produto
 ## 4.1 Perspectiva do Produto
 O Sistema de Gestão Disciplinar será uma aplicação web centralizada, desenvolvida para atuar como um subsistema de gestão de ocorrências e infrações disciplinares no ambiente institucional.
-Esta inovação é uma substituição e aprimoramento do processo demorado atual, que não tem um acompanhamento das infrações e uma comunicação não estruturada.
+Esta inovação é uma substituição e aprimoramento do processo demorado atual, que não tem acompanhamento das infrações e uma comunicação estruturada.
 
 ## 4.2 Resumo dos Recursos
 
 Módulo de Gestão de Advertências: painel centralizado para Coordenadores analisarem, classificarem (oral/escrita/suspensão) e gerarem automaticamente documentos padronizados.
 
-Módulo de Histórico de Infrações: consultar o histórico de infrações dos alunos de forma organizada.
+Módulo de Histórico de Infrações: consulta do histórico de infrações dos alunos de forma organizada.
 
-Módulo de Classificação e Escalonamento Automático: classificar penalidade com escalonamento.
+Módulo de Classificação e Escalonamento Automático: classificação da penalidade com escalonamento.
 
 Módulo de Comunicação Digital com Responsáveis: gerencia o processo de notificação e ciência (assinatura digital ou presencial) da infração disciplinar. 
 
-Módulo de Agendamento de Reuniões(Para casos graves): 
+Módulo de Agendamento de Reuniões: agendamento de reunião presencial obrigatória para casos graves.
 
 Módulo de Integração com Sistemas Institucionais: API para sincronização com SUAP (dados de aluno e histórico) e ETEP (registro documental).
 
@@ -64,7 +64,7 @@ Módulo de Integração com Sistemas Institucionais: API para sincronização co
 | Listar alunos por tipo de infração | Gerar lista de todos os alunos que receberam determinado tipo de penalidade (advertência oral, escrita, suspensão ou cancelamento). |		
 |Validar limites de infrações e escalonar automaticamente |Ao registrar nova ocorrência, o sistema deve consultar o histórico do aluno e verificar se já atingiu o limite de advertências daquele tipo. Se atingido, o sistema deve automaticamente bloquear a opção de aplicar nova advertência do mesmo tipo e disponibilizar apenas as penalidades superiores. |	
 |Gerar documento de advertência com assinatura digital| Geração automaticamente de advertências escritas ou superiores em PDF, seguindo o padrão institucional (com QR Code).|
-|Enviar notificação ao responsável com link de assinatura | Enviar automaticamente notificação ao responsável cadastrado via email e/ou SMS contendo link para visualizar o documento da advertência e registrar ciência digitalmente. |
+|Enviar notificação ao responsável com link de assinatura | Enviar automaticamente notificação ao responsável cadastrado via email e/ou WhatsApp contendo link para visualizar o documento da advertência e registrar ciência digitalmente. |
 |Rastrear status de entrega e visualização | Exibir ao coordenador o status da comunicação com responsável: Enviado (data/hora), Visualizado pelo responsável (data/hora), Assinado (data/hora) ou Não visualizado (com contador de dias). |
 |Enviar convocação de reunião junto com notificação de infração grave | Quando a penalidade for suspensão ou cancelamento, o link enviado ao responsável deve incluir também a convocação para reunião presencial com opções de confirmação de presença|
 |Notificar coordenador sobre confirmações/ausências | Enviar notificação automática ao coordenador quando responsável confirmar presença ou justificar ausência na reunião. |
@@ -73,8 +73,180 @@ Módulo de Integração com Sistemas Institucionais: API para sincronização co
 
 # 6. Casos de Uso
 ## 6.1 Diagrama de Casos de Uso
+<img width="460" height="714" alt="diagrama_caso_de_uso" src="https://github.com/user-attachments/assets/1718f1c8-983e-4e98-95b5-63750d22c186" />
 
 ## 6.2 Fluxo de Casos de Uso
+
+1 - Registrar Ocorrência
+
+Ator Principal: Coordenador ou Direção de Ensino
+
+Pré-condição: Professor está autenticado no ETEP
+
+Fluxo Normal:
+
+1-Coordenador/Direção de Ensino acessa o módulo no ETEP
+
+2-Coordenador/Direção de Ensino clica em "Registrar Nova Ocorrência"
+
+3-Sistema exibe formulário de registro
+
+4-Professor seleciona tipo de infração da lista baseada na Organização Didática
+
+5-Coordenador seleciona uma ocorrência
+
+6-Sistema exibe detalhes completos da ocorrência
+
+7-Sistema consulta o histórico automaticamente
+
+8-Sistema exibe alerta se aluno já possui infrações prévias
+
+Se aluno tem 3 ou mais advertências orais: bloqueia opção "Advertência Oral"
+
+Se aluno tem 3 ou mais advertências escritas: sugere suspensão
+
+Se aluno tem 2 ou mais suspensões: sugere cancelamento
+
+Sistema executa - Gerar Documento
+
+2 - Gerar Documento de Infração
+
+Ator Principal: Sistema (automático)
+
+Pré-condição: Penalidade foi classificada
+
+Fluxo Normal:
+
+1-Sistema recupera dados da ocorrência e penalidade aplicada
+
+2-Sistema recupera template institucional do IFPI
+
+3-Sistema preenche automaticamente:
+
+4-Sistema gera código único de verificação (UUID)
+
+5-Sistema gera QR Code contendo link para validação do documento
+
+6-Sistema gera PDF e armazena no banco de dados
+
+7-Sistema vincula PDF ao registro da infração
+
+Extensões:
+
+1. Se geração falhar, sistema registra log de erro e notifica administrador do sistema
+
+3 -Enviar Notificação ao Responsável
+
+Ator Principal: Sistema (automático)
+
+1-Sistema recupera contatos do responsável (email, telefone) do cadastro no SUAP
+
+2-Sistema gera link único e seguro para acesso ao documento (token válido por 15 dias)
+
+3-Sistema monta conteúdo da notificação
+
+4-Sistema envia email ao responsável ou mensagem pelo WhatsApp
+
+Extensões:
+
+1. Se responsável não tem email/telefone cadastrado, sistema alerta coordenador para contato manual
+
+2. Se envio de email falhar, sistema registra tentativa e reprocessa após 1 hora (máximo 3 tentativas)
+
+3. Se envio de WhatsApp falhar, sistema registra tentativa e reprocessa após 1 hora (máximo 4 tentativas)
+
+4 - Assinar Ciência da Advertência
+
+Ator Principal: Responsável Legal
+
+Pré-condição: Responsável recebeu notificação
+
+Fluxo Normal:
+
+1-Responsável clica no link
+
+2-Sistema valida token de acesso
+
+3-Sistema valida credenciais
+
+4-Sistema exibe documento completo da advertência em PDF
+
+5-Responsável lê documento
+
+6-Responsável clica em "Confirmar Ciência e Assinar"
+
+7-Sistema notifica coordenador
+
+Extensões:
+
+1-Se token expirado (após 15 dias), sistema exibe mensagem e solicita novo envio ao coordenador
+
+2. Se credenciais inválidas, sistema permite 3 tentativas; após isso, bloqueia por 30 minutos
+
+Pós-condição: Ciência registrada digitalmente
+
+5 - Agendar Reunião Presencial
+
+Ator Principal: Direção de Ensino
+
+Pré-condição: Penalidade aplicada foi suspensão ou cancelamento de matrícula
+
+Fluxo Normal:
+
+1- Direção de Ensino acessa a infração classificada
+
+2-Sistema detecta que penalidade exige reunião
+
+3-Sistema exibe formulário de agendamento
+
+4- Direção de Ensino informa objetivo da reunião, seleciona local (sala), propõe datas/horários alternativos, adiciona outros participantes (opcional): direção, pedagogo, etc.
+
+5-  Direção de Ensino clica em "Agendar"
+
+6- Sistema registra agendamento
+
+7- Sistema executa Enviar Notificação incluindo dados da reunião
+
+Extensões:
+
+1. Notificação incluirá botões para confirmar presença ou justificar ausência
+
+UC08 - Confirmar Presença em Reunião
+Ator Principal: Responsável Legal
+Objetivo: Confirmar presença ou justificar ausência na reunião presencial
+Pré-condição: Reunião foi agendada (UC07) e responsável foi notificado
+Fluxo Normal:
+
+Responsável acessa link recebido por email/SMS (mesmo do UC06)
+Sistema autentica responsável (CPF + data de nascimento)
+Sistema exibe dados da reunião: datas/horários propostos, local, objetivo
+Sistema exibe três opções:
+
+Confirmar presença na data 1
+Confirmar presença na data 2
+Não posso comparecer (justificar)
+
+
+Responsável seleciona uma opção
+Se confirmar presença:
+
+Responsável clica em uma das datas
+Sistema registra confirmação
+Sistema notifica coordenador
+
+Se justificar ausência:
+
+Sistema exibe campo de texto obrigatório
+Responsável descreve justificativa (mínimo 30 caracteres)
+Responsável pode anexar documento comprobatório (PDF/imagem)
+Sistema registra justificativa
+Sistema notifica coordenador com texto da justificativ
+
+Extensões:
+
+5a. Responsável pode alterar confirmação até 24h antes da reunião
+7a. Se justificativa insuficiente, sistema exige complementação
+7b. Se anexo for maior que 5MB, sistema solicita arquivo menor
 
 # 7. Restrições
 
