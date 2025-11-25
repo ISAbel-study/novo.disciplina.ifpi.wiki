@@ -77,53 +77,39 @@ Módulo de Integração com Sistemas Institucionais: API para sincronização co
 
 ## 6.2 Fluxo de Casos de Uso
 
-1 - Registrar Ocorrência
+### 1- Registrar Ocorrência
 
 Ator Principal: Coordenador ou Direção de Ensino
 
-Pré-condição: Coordenador ou Direção de Ensino está autenticado no ETEP
-
 Fluxo Normal:
 
-1.1-Coordenador/Direção de Ensino acessa o módulo no ETEP
+1.1-Coordenador/Direção pega a planilha compartilhada dos professores
 
-1.2-Coordenador/Direção de Ensino clica em "Registrar Nova Ocorrência"
+1.2-Coordenador/Direção acessa o módulo no ETEP e registra uma nova advertência
 
-1.3-Sistema exibe formulário de registro
+1.3-Coordenador/Direção seleciona tipo de infração da lista baseada na Organização Didática
 
-1.4-Professor seleciona tipo de infração da lista baseada na Organização Didática
+1.6-Sistema consulta o histórico automaticamente e exibe alerta se aluno já possui infrações prévias
 
-1.5-Coordenador seleciona uma ocorrência
+=> Se aluno tem 3 ou mais advertências orais: bloqueia opção "Advertência Oral":
 
-1.6-Sistema exibe detalhes completos da ocorrência
+=> Se aluno tem 3 ou mais advertências escritas: sugere suspensão
 
-1.7-Sistema consulta o histórico automaticamente
+=> Se aluno tem 2 ou mais suspensões: sugere cancelamento
 
-1.8-Sistema exibe alerta se aluno já possui infrações prévias
+1.7-Sistema executa a função de gerar documento
 
-Se aluno tem 3 ou mais advertências orais: bloqueia opção "Advertência Oral"
-
-Se aluno tem 3 ou mais advertências escritas: sugere suspensão
-
-Se aluno tem 2 ou mais suspensões: sugere cancelamento
-
-Sistema executa - Gerar Documento
-
-2 - Gerar Documento de Infração
+### 2 - Gerar Documento de Infração
 
 Ator Principal: Sistema (automático)
-
-Pré-condição: Penalidade foi classificada
 
 Fluxo Normal:
 
 2.1-Sistema recupera dados da ocorrência e penalidade aplicada
 
-2.2-Sistema recupera template institucional do IFPI
+2.2-Sistema recupera template institucional do IFPI e preenche automaticamente
 
-2.3-Sistema preenche automaticamente:
-
-2.4-Sistema gera código único de verificação (UUID)
+2.3-Sistema gera código único de verificação (UUID)
 
 2.5-Sistema gera QR Code contendo link para validação do documento
 
@@ -131,135 +117,107 @@ Fluxo Normal:
 
 2.7-Sistema vincula PDF ao registro da infração
 
-Extensões:
-
-1. Se geração falhar, sistema registra log de erro e notifica administrador do sistema
-
-3 -Enviar Notificação ao Responsável
+### 3- Enviar Notificação ao Responsável
 
 Ator Principal: Sistema (automático)
 
-1-Sistema recupera contatos do responsável (email, telefone) do cadastro no SUAP
+3.1-Sistema recupera contatos do responsável (email, telefone) do cadastro no SUAP
 
-2-Sistema gera link único e seguro para acesso ao documento (token válido por 15 dias)
+3.2-Sistema gera link único e seguro para acesso ao documento (token válido por 15 dias)
 
-3-Sistema monta conteúdo da notificação
+3.3-Sistema monta conteúdo da notificação
 
-4-Sistema envia email ao responsável ou mensagem pelo WhatsApp
+3.4-Sistema envia email ao responsável ou mensagem pelo WhatsApp
 
 Extensões:
 
-1. Se responsável não tem email/telefone cadastrado, sistema alerta coordenador para contato manual
+=>  Se responsável não tem email/telefone cadastrado, sistema alerta coordenador para contato manual
 
-2. Se envio de email falhar, sistema registra tentativa e reprocessa após 1 hora (máximo 3 tentativas)
+=> Se envio de email falhar, sistema registra tentativa e reprocessa após 1 hora (máximo 3 tentativas)
 
-3. Se envio de WhatsApp falhar, sistema registra tentativa e reprocessa após 1 hora (máximo 4 tentativas)
+=> Se envio de WhatsApp falhar, sistema registra tentativa e reprocessa após 1 hora (máximo 4 tentativas)
 
-4 - Assinar Ciência da Advertência
+### 4 - Assinar Ciência da Advertência
 
 Ator Principal: Responsável Legal
 
-Pré-condição: Responsável recebeu notificação
-
 Fluxo Normal:
 
-1-Responsável clica no link
+4.1-Responsável clica no link
 
-2-Sistema valida token de acesso
+4.2-Sistema valida token de acesso
 
-3-Sistema valida credenciais
+4.3-Sistema valida credenciais
 
-4-Sistema exibe documento completo da advertência em PDF
+4.4-Sistema exibe documento completo da advertência em PDF
 
-5-Responsável lê documento
+4.5-Responsável lê documento
 
-6-Responsável clica em "Confirmar Ciência e Assinar"
+4.6-Responsável clica em "Confirmar Ciência e Assinar"
 
-7-Sistema notifica coordenador
+4.7-Sistema notifica coordenador
 
 Extensões:
 
-1-Se token expirado (após 15 dias), sistema exibe mensagem e solicita novo envio ao coordenador
+=> Se token expirado (após 15 dias), sistema exibe mensagem e solicita novo envio ao coordenador
 
-2. Se credenciais inválidas, sistema permite 3 tentativas; após isso, bloqueia por 30 minutos
+=> Se credenciais inválidas, sistema permite 3 tentativas; após isso, bloqueia por 30 minutos
 
-Pós-condição: Ciência registrada digitalmente
+### 5 - Agendar Reunião Presencial
 
-5 - Agendar Reunião Presencial
-
-Ator Principal: Direção de Ensino
-
-Pré-condição: Penalidade aplicada foi suspensão ou cancelamento de matrícula
+Ator Principal: Direção
 
 Fluxo Normal:
 
-1- Direção de Ensino acessa a infração classificada
+5.1- Direção de Ensino acessa a infração classificada e detecta que penalidade exige reunião
 
-2-Sistema detecta que penalidade exige reunião
+5.3-Sistema exibe formulário de agendamento
 
-3-Sistema exibe formulário de agendamento
+5.4- Direção de Ensino informa objetivo da reunião, seleciona local (sala), propõe datas/horários alternativos, adiciona outros participantes (opcional): direção, pedagogo, etc[...] e clica em 'Agendar'
 
-4- Direção de Ensino informa objetivo da reunião, seleciona local (sala), propõe datas/horários alternativos, adiciona outros participantes (opcional): direção, pedagogo, etc.
+5.6- Sistema registra agendamento e executa Enviar Notificação incluindo dados da reunião
 
-5-  Direção de Ensino clica em "Agendar"
-
-6- Sistema registra agendamento
-
-7- Sistema executa Enviar Notificação incluindo dados da reunião
-
-Extensões:
-
-1. Notificação incluirá botões para confirmar presença ou justificar ausência
-
-6 - Confirmar Presença em Reunião
+### 6 - Confirmar Presença em Reunião
 
 Ator Principal: Responsável Legal
 
-Pré-condição: Reunião foi agendada e responsável foi notificado
-
 Fluxo Normal:
 
-1-Responsável acessa link recebido por email/WhatsApp 
+6.1-Responsável acessa link recebido por email/WhatsApp 
 
-2-Sistema autentica responsável (CPF + data de nascimento)
+6.2-Sistema autentica responsável (CPF + data de nascimento)
 
-3-Sistema exibe dados da reunião: datas/horários propostos, local, objetivo
+6.3-Sistema exibe dados da reunião: datas/horários propostos, local, objetivo
 
-4-Sistema exibe três opções:
+6.4-Sistema exibe três opções:
 
-Confirmar presença na data 1
+=> Confirmar presença na data 1
 
-Confirmar presença na data 2
+=> Confirmar presença na data 2
 
-Não posso comparecer (justificar)
+=> Não posso comparecer (justificar)
 
-5-Responsável seleciona uma opção
+6.5-Responsável seleciona uma opção
 
 Se confirmar presença:
 
-6-Responsável clica em uma das datas
+=> Responsável clica em uma das datas e o sistema registra confirmação
 
-7-Sistema registra confirmação
+6.7-Sistema notifica coordenador
 
-8-Sistema notifica coordenador
+6.8 - Se justificar ausência:
 
-Se justificar ausência:
+=> Sistema exibe campo de texto obrigatório e o responsável descreve justificativa (mínimo 30 caracteres)
 
-9-Sistema exibe campo de texto obrigatório
+=> Responsável pode anexar documento comprobatório (PDF/imagem)
 
-10-Responsável descreve justificativa (mínimo 30 caracteres)
-
-11-Responsável pode anexar documento comprobatório (PDF/imagem)
-
-12-Sistema registra justificativa
-
-13-Sistema notifica coordenador com texto da justificativa
+6.9-Sistema registra justificativa e notifica coordenador com texto da justificativa
 
 Extensões:
 
-1. Responsável pode alterar confirmação até 24h antes da reunião
-2. Se justificativa insuficiente, sistema exige complementação
-3. Se anexo for maior que 5MB, sistema solicita arquivo menor
+=> Responsável pode alterar confirmação até 24h antes da reunião
+=> Se justificativa insuficiente, sistema exige complementação
+=> Se anexo for maior que 5MB, sistema solicita arquivo menor
 
 # 7. Restrições
 
