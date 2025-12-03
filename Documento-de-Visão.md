@@ -65,7 +65,6 @@ Módulo de Integração com Sistemas Institucionais: API para sincronização co
 |Validar limites de infrações e escalonar automaticamente |Ao registrar nova ocorrência, o sistema deve consultar o histórico do aluno e verificar se já atingiu o limite de advertências daquele tipo. Se atingido, o sistema deve automaticamente bloquear a opção de aplicar nova advertência do mesmo tipo e disponibilizar apenas as penalidades superiores. |	
 |Gerar documento de advertência com assinatura digital| Geração automaticamente de advertências escritas ou superiores em PDF, seguindo o padrão institucional (com QR Code).|
 |Enviar notificação ao responsável com link de assinatura | Enviar automaticamente notificação ao responsável cadastrado via email e/ou WhatsApp contendo link para visualizar o documento da advertência e registrar ciência digitalmente. |
-|Rastrear status de entrega e visualização | Exibir ao coordenador o status da comunicação com responsável: Enviado (data/hora), Visualizado pelo responsável (data/hora), Assinado (data/hora) ou Não visualizado (com contador de dias). |
 |Enviar convocação de reunião junto com notificação de infração grave | Quando a penalidade for suspensão ou cancelamento, o link enviado ao responsável deve incluir também a convocação para reunião presencial com opções de confirmação de presença|
 |Notificar coordenador sobre confirmações/ausências | Enviar notificação automática ao coordenador quando responsável confirmar presença ou justificar ausência na reunião. |
 |Integrar com SUAP para buscar dados de aluno | Consulta e validação de dados de aluno e matrícula no SUAP. |
@@ -73,17 +72,18 @@ Módulo de Integração com Sistemas Institucionais: API para sincronização co
 
 # 6. Casos de Uso
 ## 6.1 Diagrama de Casos de Uso
-<img width="460" height="714" alt="diagrama_caso_de_uso" src="https://github.com/user-attachments/assets/1718f1c8-983e-4e98-95b5-63750d22c186" />
+<img width="270" height="432" alt="diagram_caso_de_uso drawio (1)" src="https://github.com/user-attachments/assets/183ae6f3-7527-4ebf-99f7-d421d377b9ba" />
+
 
 ## 6.2 Fluxo de Casos de Uso
 
-### 1- Registrar Ocorrência
+### 1- Comunicar Ocorrência
 
-Ator Principal: Coordenador ou Direção de Ensino
+Ator Principal: Usuário, ou seja qualquer pessoa que quiser relatar alguma penalidade
 
 Fluxo Normal:
 
-1.1-Coordenador/Direção pega a planilha compartilhada dos professores
+1.1- Usuário relata o acontecido por meio de uma ...
 
 1.2-Coordenador/Direção acessa o módulo no ETEP e registra uma nova advertência
 
