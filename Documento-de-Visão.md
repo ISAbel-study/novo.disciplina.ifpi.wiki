@@ -25,7 +25,7 @@ O projeto abordado tem por objetivo desenvolver uma solução para o controle ac
 
 |Nome| Descrição|Função|
 |----|----------|------|
-|Requerente ou Cliente |O professor e Coordenador de curso |Definir os requisitos e os problemas que devem ser solucionados pelo software.|
+|Requerente ou Cliente | IFPI |Definir os requisitos e os problemas que devem ser solucionados pelo software.|
 |Time de Gerenciamento | Grupo de alunos de APS do IFPI-Campus Angical | Gerenciamento de projeto e dos membros do time de desenvolvimento, assim como contato com o cliente para definição de requisitos.|
 |Analistas de Requisitos/Desenvolvedores | Equipe de TI do IFPI | A equipe que vai desenvolver e implementar o software.|
 
@@ -34,9 +34,11 @@ O projeto abordado tem por objetivo desenvolver uma solução para o controle ac
 |Nome| Descrição|
 |-----------------|----------|
 |Professor(a) |Realiza o primeiro registro, porém ainda de forma não oficial.|  
-|Coordenador de Curso| Fazer o primeiro contato quando há ocorrência e receber e registrar as ocorrências.|
-|Controle Acadêmico| Emite a documentação.|
+|Coordenador de Curso| Registra infrações de penalidade oral.|
+|Direção de Ensino| Registra infrações de penalidade oral, por escrito e suspensão.|
 |Pais/Responsáveis| Precisam autorizar/assinar termos.|
+|Alunos | Aceitam a advertência.|
+|Direção Geral | Contata os responsáveis , e registra infrações de penalidade oral, por escrito, suspensão e cancelamento de matrícula.|
 
 # 4. Visão Geral do Produto
 ## 4.1 Perspectiva do Produto
@@ -61,14 +63,12 @@ Módulo de Integração com Sistemas Institucionais: API para sincronização co
 
 |Requisitos | Descrição|
 |-----------|----------|
-| Listar alunos por tipo de infração | Gerar lista de todos os alunos que receberam determinado tipo de penalidade (advertência oral, escrita, suspensão ou cancelamento). |		
-|Validar limites de infrações e escalonar automaticamente |Ao registrar nova ocorrência, o sistema deve consultar o histórico do aluno e verificar se já atingiu o limite de advertências daquele tipo. Se atingido, o sistema deve automaticamente bloquear a opção de aplicar nova advertência do mesmo tipo e disponibilizar apenas as penalidades superiores. |	
-|Gerar documento de advertência com assinatura digital| Geração automaticamente de advertências escritas ou superiores em PDF, seguindo o padrão institucional (com QR Code).|
-|Enviar notificação ao responsável com link de assinatura | Enviar automaticamente notificação ao responsável cadastrado via email e/ou WhatsApp contendo link para visualizar o documento da advertência e registrar ciência digitalmente. |
-|Enviar convocação de reunião junto com notificação de infração grave | Quando a penalidade for suspensão ou cancelamento, o link enviado ao responsável deve incluir também a convocação para reunião presencial com opções de confirmação de presença|
-|Notificar coordenador sobre confirmações/ausências | Enviar notificação automática ao coordenador quando responsável confirmar presença ou justificar ausência na reunião. |
-|Integrar com SUAP para buscar dados de aluno | Consulta e validação de dados de aluno e matrícula no SUAP. |
-|Registrar Medidas no Histórico (SUAP) | Envio automático do registro da infração disciplinar para o histórico oficial do aluno no SUAP.|
+|Registrar Infração | Professores, coordenadores, direção e equipe pedagógica registram infrações. |
+|Classificar Tipo de Penalidade |Ao registrar nova ocorrência, o sistema deve consultar o histórico do aluno e verificar se já atingiu o limite de advertências daquele tipo. Se atingido, o sistema deve automaticamente bloquear a opção de aplicar nova advertência do mesmo tipo e disponibilizar apenas as penalidades superiores. |			
+|Gerar Documento de Advertência com ciência digital| Gerar automaticamente advertências, seguindo o padrão institucional. |
+|Enviar Notificação ao Responsável/aluno com link de assinatura | Enviar automaticamente notificação ao responsável/aluno cadastrado via email e/ou WhatsApp contendo link para visualizar o documento da advertência e um código autenticador para segurança a fim de registrar ciência digitalmente. |
+|Visualizar Status | Mostrar status da infração registrada. |
+|Enviar assinatura 
 
 # 6. Casos de Uso
 ## 6.1 Diagrama de Casos de Uso
