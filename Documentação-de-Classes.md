@@ -19,7 +19,7 @@ A seguir, uma descrição detalhada de cada classe, suas responsabilidades e atr
 |Servidor|Subclasse de Pessoa. Representa funcionários que registram e gerenciam infrações. |siape, cargo|
 |Penalidade|Define os tipos de punições aplicáveis às infrações. |id_pen,tipo_penalidade,data,descri_penalid| 
 |Infração|Registra uma ocorrência disciplinar envolvendo um aluno. |data_aplicacao, quant_ocorrencias, matricula_aluno,lista_infracoes,duracao|
-|Curso|Representa os cursos oferecidos pela instituição.|nome,nome_coord|
+|Curso|Representa os cursos oferecidos pela instituição.|nome_curso,coord_curso|
 |Responsável|Subclasse de Pessoa, e representa o responsável legal pelo aluno. |parentesco|
 
 # 4. Dicionário de Dados
@@ -27,14 +27,14 @@ Esta seção detalha os atributos de cada classe, incluindo tipo de dado, descri
 
 |Classe|Atributo|Tipo|Descrição|Regras/Restrições|
 |------|--------|----|---------|-----------------|
-|Pessoa|nome|string(100)|Nome completo da pessoa |Obrigatório|
-||email|string(100)|Email para login e notificações |Obrigatório,Único|
-||telefone|string|Telefone de contato|Obrigatório|
-||cpf|string(11)|CPF da pessoa|Obrigatório, Único|
-|Aluno|matricula|String(50)|Matrícula única do aluno |Chave primária|
-||turma|enum|Turma em que o aluno está matriculado|Obrigatório|
-||curso|Curso| Curso técnico ou superior em que o aluno está matriculado |Obrigatório|
-||idade|integer| Idade do aluno| Obrigatório|
+|Pessoa|nome| string(100) |Nome completo da pessoa |Obrigatório|
+||email| string(100) |Email para login e notificações |Obrigatório,Único|
+||telefone| string |Telefone de contato |Obrigatório|
+||cpf| string(11) |CPF da pessoa |Obrigatório, Único|
+|Aluno|matricula| string(50) |Matrícula única do aluno |Chave primária|
+||turma| enum |Turma em que o aluno está matriculado |Obrigatório|
+||curso| Curso |Curso técnico ou superior em que o aluno está matriculado |Obrigatório|
+||idade| integer | Idade do aluno | Obrigatório|
 |Login|usuario_logado | Pessoa | Nome de usuário para login | Obrigatório, Único|
 ||senha_login | string(15) | Senha criptografada | Obrigatório, Mínimo 8 caracteres|
 ||data_hora_login | date | Data e hora do último acesso | Automático|
@@ -49,12 +49,11 @@ Esta seção detalha os atributos de cada classe, incluindo tipo de dado, descri
 || tipo_penalidade| string(100) | É o tipo de penalidade| |
 ||descri_penalidad| text | Descrição da penalidade/infração| Obrigatório|
 ||data | date | Data em que a penalidade foi aplicada | Obrigatório |
-|Infração|data_aplicacao | date | Data em que a infração ocorreu | Obrigatório, readOnly|
+|Infração|data_aplicacao |date|Data em que a infração ocorreu | Obrigatório, readOnly|
 ||quant_ocorrencia | integer | Quantidade de vezes que a infração ocorreu | Obrigatório |
 ||matricula_aluno| Aluno | Matricula do aluno na infração | Obrigatório|
 ||lista_infracoes| List | Lista de infrações realizadas | Obrigatório|
 ||duracao| date | Duração do tempo da infração | readOnly |
 |Curso|nome_curso | String | Nome completo do curso | Obrigatório |
-|| tipo_curso
-
-
+|| coord_curso | Servidor/Cargo | Coordenador do curso técnico/superior | Obrigatório |
+|Responsável | parentesco | String | Tipo de parentesco com o aluno | Obrigatório |
