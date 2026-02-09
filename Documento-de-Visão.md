@@ -216,7 +216,9 @@ Se confirmar presença:
 Extensões:
 
 => Responsável pode alterar confirmação até 24h antes da reunião
+
 => Se justificativa insuficiente, sistema exige complementação
+
 => Se anexo for maior que 5MB, sistema solicita arquivo menor
 
 # 7. Restrições
