@@ -1,5 +1,5 @@
 # 1. Escopo do Projeto
-O projeto abordado tem por objetivo desenvolver uma solução para o controle acadêmico e a coordenação pedagógica do IFPI, que automatize e otimize o controle de infrações disciplinares. Atualmente, o processo é burocrático e demorado, envolvendo desde o registro da infração até a comunicação com os responsáveis pelos alunos. 
+O projeto abordado tem por objetivo desenvolver uma solução que permita registrar, acompanhar e concluir infrações disciplinares, garantindo transparência, comunicação eficiente, rastreabilidade e conformidade com a Organização Didática do IFPI. Pois, atualmente, o processo é burocrático e demorado, envolvendo desde o registro da infração até a comunicação com os responsáveis pelos alunos. 
 
 # 2. Problema 
 ## 2.1 Instrução do Problema
@@ -77,25 +77,23 @@ Módulo de Integração com Sistemas Institucionais: API para sincronização co
 
 ## 6.2 Fluxo de Casos de Uso
 
-### 1- Comunicar Ocorrência
+### 1- Registrar Infração
 
-Ator Principal: Usuário, ou seja qualquer pessoa que quiser relatar alguma penalidade
+Ator Principal: Servidor, ou seja qualquer servidor que quiser relatar alguma infração
 
 Fluxo Normal:
 
-1.1- Usuário relata o acontecido por meio de uma ...
+1.1- Servidor relata o acontecido por meio do sistema
 
-1.2-Coordenador/Direção acessa o módulo no ETEP e registra uma nova advertência
-
-1.3-Coordenador/Direção seleciona tipo de infração da lista baseada na Organização Didática
+1.2- Servidor preenche todos os dados obrigatórios
 
 1.6-Sistema consulta o histórico automaticamente e exibe alerta se aluno já possui infrações prévias
 
 => Se aluno tem 3 ou mais advertências orais: bloqueia opção "Advertência Oral":
 
-=> Se aluno tem 3 ou mais advertências escritas: sugere suspensão
+=> Se aluno tem 3 ou mais advertências escritas: sugere suspensão, mas bloqueia caso o servidor não seja Diretor de Ensino/Geral
 
-=> Se aluno tem 2 ou mais suspensões: sugere cancelamento
+=> Se aluno tem 2 ou mais suspensões: sugere cancelamento, mas bloqueia caso o servidor não seja Diretor de Ensino/Geral
 
 1.7-Sistema executa a função de gerar documento
 
