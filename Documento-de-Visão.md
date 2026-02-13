@@ -72,7 +72,7 @@ Módulo de Integração com Sistemas Institucionais: API para sincronização co
 
 # 6. Casos de Uso
 ## 6.1 Diagrama de Casos de Uso
-<img width="270" height="432" alt="diagram_caso_de_uso drawio (1)" src="https://github.com/user-attachments/assets/183ae6f3-7527-4ebf-99f7-d421d377b9ba" />
+<img width="305" height="537" alt="diagram_caso_de_uso drawio (2)" src="https://github.com/user-attachments/assets/f552c7c4-ddc0-4965-9899-75d39e019b79" />
 
 
 ## 6.2 Fluxo de Casos de Uso
@@ -83,11 +83,19 @@ Ator Principal: Servidor, ou seja qualquer servidor que quiser relatar alguma in
 
 Fluxo Normal:
 
-1.1- Servidor relata o acontecido por meio do sistema
+1.1-Servidor acessa formulário de registro
 
-1.2- Servidor preenche todos os dados obrigatórios
+1.2-Seleciona aluno
 
-1.6-Sistema consulta o histórico automaticamente e exibe alerta se aluno já possui infrações prévias
+1.3-Seleciona tipo de infração (baseado na Org. Didática)
+
+1.4-Descreve o ocorrido
+
+1.5-Anexa evidências (opcional)
+
+1.6-Sistema registra e notifica envolvido
+
+Extensões:
 
 => Se aluno tem 3 ou mais advertências orais: bloqueia opção "Advertência Oral":
 
@@ -95,25 +103,21 @@ Fluxo Normal:
 
 => Se aluno tem 2 ou mais suspensões: sugere cancelamento, mas bloqueia caso o servidor não seja Diretor de Ensino/Geral
 
-1.7-Sistema executa a função de gerar documento
+### 2 - Analisar Infração
 
-### 2 - Gerar Documento de Infração
+Ator Principal: Coordenador
 
-Ator Principal: Sistema (automático)
+Fluxo Principal:
 
-Fluxo Normal:
+2.1- Coordenador visualiza infração pendente
 
-2.1-Sistema recupera dados da ocorrência e penalidade aplicada
+2.2- Consulta histórico do aluno
 
-2.2-Sistema recupera template institucional do IFPI e preenche automaticamente
+2.3- Avalia gravidade segundo critérios (Art. 137)
 
-2.3-Sistema gera código único de verificação (UUID)
+2.4- Define penalidade (oral, escrita, suspensão, cancelamento)
 
-2.5-Sistema gera QR Code contendo link para validação do documento
-
-2.6-Sistema gera PDF e armazena no banco de dados
-
-2.7-Sistema vincula PDF ao registro da infração
+2.5- Sistema registra decisão
 
 ### 3- Enviar Notificação ao Responsável
 
